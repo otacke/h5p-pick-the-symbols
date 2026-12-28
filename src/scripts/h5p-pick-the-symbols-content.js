@@ -608,7 +608,7 @@ export default class PickTheSymbolsContent {
     tmp.innerHTML = text;
     const paragraphs = Array.prototype.slice
       .call(tmp.querySelectorAll('p'))
-      .map((p) => Util.stripHTML(p.innerText));
+      .map((p) => Util.toPlainText(p.innerText));
 
     paragraphs.forEach((text) => {
       if (text === '') {

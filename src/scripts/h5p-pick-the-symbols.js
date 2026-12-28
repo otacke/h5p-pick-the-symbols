@@ -107,14 +107,12 @@ export default class PickTheSymbols extends H5P.Question {
 
     // decode HTML for titles/aria-labels
     for (const prop in this.params.l10n) {
-      this.params.l10n[prop] = Util.htmlDecode(this.params.l10n[prop]);
-      this.params.l10n[prop] = Util.stripHTML(this.params.l10n[prop]);
+      this.params.l10n[prop] = Util.toPlainText(this.params.l10n[prop]);
     }
 
     // decode HTML for titles/aria-labels
     for (const prop in this.params.a11y) {
-      this.params.a11y[prop] = Util.htmlDecode(this.params.a11y[prop]);
-      this.params.l10n[prop] = Util.stripHTML(this.params.l10n[prop]);
+      this.params.a11y[prop] = Util.toPlainText(this.params.a11y[prop]);
     }
 
     this.params.symbols = Util.htmlDecode(this.params.symbols)

@@ -74,7 +74,7 @@ export default class PickTheSymbolsChooser {
     this.buttonRemoveBlank.classList.add('h5p-pick-the-symbols-chooser-blank-buttons-button');
     this.buttonRemoveBlank.classList.add('h5p-pick-the-symbols-remove-blank');
     this.buttonRemoveBlank.classList.add('h5p-pick-the-symbols-disabled');
-    this.buttonRemoveBlank.innerHTML = this.params.l10n.removeBlank;
+    this.buttonRemoveBlank.innerText = this.params.l10n.removeBlank;
     this.buttonRemoveBlank.setAttribute('title', this.params.l10n.removeBlank);
     this.buttonRemoveBlank.addEventListener('click', () => {
       this.callbacks.onRemoveBlank();
@@ -87,7 +87,7 @@ export default class PickTheSymbolsChooser {
     this.buttonAddBlank.classList.add('h5p-pick-the-symbols-chooser-blank-buttons-button');
     this.buttonAddBlank.classList.add('h5p-pick-the-symbols-add-blank');
     this.buttonAddBlank.classList.add('h5p-pick-the-symbols-disabled');
-    this.buttonAddBlank.innerHTML = this.params.l10n.addBlank;
+    this.buttonAddBlank.innerText = this.params.l10n.addBlank;
     this.buttonAddBlank.setAttribute('title', this.params.l10n.addBlank);
     this.buttonAddBlank.addEventListener('click', () => {
       this.callbacks.onAddBlank();
@@ -228,7 +228,7 @@ export default class PickTheSymbolsChooser {
    */
   untruncate(button) {
     button.classList.remove('truncated');
-    button.innerHTML = button.getAttribute('title'); // Duplicate for a11y
+    button.innerText = button.getAttribute('title'); // Duplicate for a11y
   }
 
   /**

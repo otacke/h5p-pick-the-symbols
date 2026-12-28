@@ -39,9 +39,10 @@ class Util {
    * @returns {string} Output string.
    */
   static stripHTML(html) {
-    const div = document.createElement('div');
-    div.innerHTML = html;
-    return div.textContent || div.innerText || '';
+    // Template content is inert, so no scripts or event handlers will run while parsing
+    const template = document.createElement('template');
+    template.innerHTML = html;
+    return template.content.textContent;
   }
 
   /**
@@ -97,6 +98,30 @@ class Util {
     languageCode = segments.join('-');
 
     return languageCode;
+  }
+
+  /**
+   * Decode HTML entities and strip HTML tags until none are left, so the result is safe as text and as HTML.
+   * @param {string} input Text, may contain HTML and HTML entities.
+   * @returns {string} Plain text.
+   */
+  static toPlainText(input) {
+    if (typeof input !== 'string') {
+      return '';
+    }
+
+    // Template content is inert, so no scripts or event handlers will run while parsing
+    const template = document.createElement('template');
+
+    let text = input;
+    let previousText;
+    do {
+      previousText = text;
+      template.innerHTML = previousText;
+      text = template.content.textContent;
+    } while (text !== previousText);
+
+    return text;
   }
 }
 

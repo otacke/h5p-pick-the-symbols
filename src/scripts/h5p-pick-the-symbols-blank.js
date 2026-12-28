@@ -25,7 +25,7 @@ export default class PickTheSymbolsBlank {
     this.content = document.createElement('span');
     this.content.classList.add('h5p-pick-the-symbols-blank-container');
 
-    const symbol = (!this.answer || this.answer === ' ') ? '&nbsp;' : this.answer;
+    const symbol = (!this.answer || this.answer === ' ') ? '\u00A0' : this.answer;
 
     this.blank = document.createElement('button');
     this.blank.classList.add('h5p-pick-the-symbols-blank');
@@ -39,7 +39,7 @@ export default class PickTheSymbolsBlank {
 
     this.answerInput = document.createElement('span');
     this.answerInput.classList.add('h5p-pick-the-symbols-blank-answer');
-    this.answerInput.innerHTML = symbol;
+    this.answerInput.innerText = symbol;
     this.blank.appendChild(this.answerInput);
 
     this.correctAnswer = document.createElement('span');
@@ -112,7 +112,7 @@ export default class PickTheSymbolsBlank {
     else {
       symbol = Util.htmlDecode(symbol);
       this.answer = symbol;
-      this.answerInput.innerHTML = symbol;
+      this.answerInput.innerText = symbol;
     }
   }
 

@@ -2,6 +2,13 @@
 import PickTheSymbolsBlank from './h5p-pick-the-symbols-blank.js';
 import PickTheSymbolsContent from './h5p-pick-the-symbols-content.js';
 import Util from './h5p-pick-the-symbols-util.js';
+import { sanitizePreviousState } from '@services/sanitize.js';
+
+/** @constant {object} PREVIOUS_STATE_SCHEMA Schema for sanitizing the previous state. */
+const PREVIOUS_STATE_SCHEMA = {
+  // Blanks without an answer are null
+  answers: [[(symbol) => typeof symbol === 'string' ? symbol : null]],
+};
 
 /**
  * Class holding a full PickTheSymbols.
@@ -126,7 +133,7 @@ export default class PickTheSymbols extends H5P.Question {
     this.languageTag = Util.formatLanguageCode(defaultLanguage);
 
     // this.previousState now holds the saved content state of the previous session
-    this.previousState = this.extras.previousState || {};
+    this.previousState = sanitizePreviousState(this.extras.previousState, PREVIOUS_STATE_SCHEMA) ?? {};
 
     /**
      * Register the DOM elements with H5P.Question
